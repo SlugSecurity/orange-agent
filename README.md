@@ -15,18 +15,18 @@ ollama pull qwen3:8b
 
 ### Voice profiles
 
-Each profile lives in `profiles/<name>/` and needs two files, a `reference.wav` with about 10 seconds of the target voice, and a `profile.toml` with the transcript and personality
+Each profile lives in `profiles/<name>/` and needs two files, a `reference.wav` with about 10 seconds of the target voice, and a `profile.toml` with the transcript and personality.
 
-Record reference audio with the helper script:
+If you have an audio or video clip of someone talking, the prepare script will convert it to the right format and transcribe it for you:
 
 ```sh
-python scripts/record_reference.py -d 10
+python scripts/prepare_reference.py clip.mp4 --profile myvoice
 ```
 
-Then create the profile config:
+This converts to mono 24kHz wav, runs Whisper on it, and prints the transcript to paste into your `profile.toml`:
 
 ```toml
-voice_transcript = "<exact words spoken in reference.wav>"
+voice_transcript = "<transcript from prepare script>"
 
 personality_prompt = """<how the agent should behave>"""
 ```
@@ -45,6 +45,16 @@ You can pass a scenario prompt to set the context for the conversation:
 
 ```sh
 orange-agent --profile <name> --scenario "casual voice call with friends"
+```
+
+### Testing TTS
+
+You can test a profile's voice directly without running the full pipeline. Pass text to speak, or let the LLM generate something in character:
+
+```sh
+python scripts/test_tts.py --profile <name> "text to speak"
+python scripts/test_tts.py --profile <name> --generate --scenario "casual voice call"
+python scripts/test_tts.py --profile <name> -o output.wav "save to file"
 ```
 
 ### Config
