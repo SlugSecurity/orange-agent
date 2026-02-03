@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+*.wav
+*.mp3
+.env
+.direnv/
+result
+*.lock
+
+voice_profiles/
+!voice_profiles/.gitkeep

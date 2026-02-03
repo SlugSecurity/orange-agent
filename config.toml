@@ -1,0 +1,31 @@
+[device]
+cuda_device = "cuda:0"
+
+[stt]
+model = "distil-large-v3"
+compute_type = "float16"
+language = "en"
+beam_size = 1
+
+[tts]
+model = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+
+[llm]
+provider = "ollama"
+model = "qwen3:8b"
+max_history = 20
+
+[llm.ollama]
+base_url = "http://localhost:11434/v1"
+
+[llm.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+
+[audio]
+sample_rate = 16000
+vad_threshold = 0.5
+silence_duration = 0.3
+batch_window = 0.6
+capture_device = "BotSpeaker"
+output_device = "BotMic"
+monitor_device = ""
