@@ -11,3 +11,5 @@ result
 
 voice_profiles/
 !voice_profiles/.gitkeep
+profiles/*
+!profiles/.gitkeep
